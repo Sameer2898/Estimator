@@ -31,10 +31,18 @@ def predict():
     company = request.form.get('company')
     car_model = request.form.get('car_models')
     fuel_type = request.form.get('fuel_type')
-    year = request.form.get('year')
-    kms_driven = request.form.get('kms_driven')
-    prediction = model.predict(pd.DataFrame(columns=['name', 'company', 'year', 'kms_driven', 'fuel_type'], data=np.array([car_model, company, year, kms_driven, fuel_type]).reshape(1, 5)))
-    return str(np.round(prediction[0],2))
+    try:
+        year = int(request.form.get('year'))
+        kms_driven = int(request.form.get('kms_driven'))
+    except (TypeError, ValueError):
+        return 'Year aur kms sahi number mein bharein', 400
+    if not 0 <= kms_driven <= 500000 or car_model not in set(df['name']):
+        return 'Car model ya kms sahi nahi hai', 400
+
+    data = pd.DataFrame([[car_model, company, year, kms_driven, fuel_type]],
+                        columns=['name', 'company', 'year', 'kms_driven', 'fuel_type'])
+    prediction = model.predict(data)
+    return str(np.round(prediction[0], 2))
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=False)
