@@ -64,6 +64,24 @@ Purpose:- To predict the price of the used car on the basis of some features
         {% for fuel in fuel_types %}<option>{{ fuel }}</option>{% endfor %}
       </select>
     </label>
+    <label>Transmission
+      <select name="transmission" required>
+        {% for t in transmissions %}<option>{{ t }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Owner
+      <select name="owner" required>
+        <option value="0">1st owner</option>
+        <option value="1">2nd owner</option>
+        <option value="2">3rd owner</option>
+        <option value="3">4th owner or more</option>
+      </select>
+    </label>
+    <label class="wide">City
+      <select name="city" required>
+        {% for c in cities %}<option>{{ c }}</option>{% endfor %}
+      </select>
+    </label>
     <label class="wide">Kilometres driven
       <input type="number" name="kms_driven" min="0" max="500000" placeholder="e.g. 45000" required>
     </label>

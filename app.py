@@ -22,8 +22,12 @@ def index():
     years = sorted(df['year'].unique(), reverse=True)
     fuel_types = sorted(df['fuel_type'].unique())
 
+    transmissions = sorted(df['transmission'].unique())
+    cities = sorted(df['city'].unique())
+
     companies.insert(0, 'Select Company')
-    return render_template('index.html', companies=companies, car_models=car_models, years=years, fuel_types=fuel_types)
+    return render_template('index.html', companies=companies, car_models=car_models, years=years, fuel_types=fuel_types,
+                           transmissions=transmissions, cities=cities)
 
 # Prediction Logic
 @app.route('/predict', methods=['POST'])
@@ -31,16 +35,21 @@ def predict():
     company = request.form.get('company')
     car_model = request.form.get('car_models')
     fuel_type = request.form.get('fuel_type')
+    transmission = request.form.get('transmission')
+    city = request.form.get('city')
     try:
+        owner = int(request.form.get('owner'))
         year = int(request.form.get('year'))
         kms_driven = int(request.form.get('kms_driven'))
     except (TypeError, ValueError):
-        return 'Year aur kms sahi number mein bharein', 400
+        return 'Year, kms aur owner sahi bharein', 400
     if not 0 <= kms_driven <= 500000 or car_model not in set(df['name']):
         return 'Car model ya kms sahi nahi hai', 400
 
-    data = pd.DataFrame([[car_model, company, year, kms_driven, fuel_type]],
-                        columns=['name', 'company', 'year', 'kms_driven', 'fuel_type'])
+    data = pd.DataFrame([[car_model, company, year, kms_driven, fuel_type,
+                          transmission, owner, city]],
+                        columns=['name', 'company', 'year', 'kms_driven', 'fuel_type',
+                                 'transmission', 'owner', 'city'])
     prediction = model.predict(data)
     return str(np.round(prediction[0], 2))
 
