@@ -45,6 +45,9 @@ gtag('config', '{{ ga_id }}');
   .card form{box-shadow:none;padding:0;grid-template-columns:1fr}
   footer{text-align:center;font-size:.9rem;padding:16px}
   footer a{color:inherit}
+  .plate{font-size:clamp(1.5rem,7vw,2.6rem);padding:4px 18px}
+  .share{display:inline-block;background:#25d366;color:#111;font-weight:600;text-decoration:none;padding:10px 22px;border-radius:999px}
+  .share:hover{background:var(--plate)}
 </style>
 </head>
 <body>
@@ -59,7 +62,7 @@ gtag('config', '{{ ga_id }}');
 <main>
 {% block content %}{% endblock %}
 </main>
-<footer>© 2026 Sameer Goel · <a href="/privacy">Privacy Policy</a></footer>
+<footer>© 2027 Sameer Goel · <a href="/privacy">Privacy Policy</a></footer>
 {% block script %}{% endblock %}
 </body>
 </html>

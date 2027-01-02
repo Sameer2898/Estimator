@@ -97,10 +97,22 @@
       const response = await fetch('/predict', {method: 'POST', body: new FormData(form)});
       const text = await response.text();
       if (!response.ok) throw new Error(response.status === 400 ? text : 'Server error. Please try again.');
+      // In testing, about half of the estimates were within 10% of the real price
+      const rupees = n => '₹' + (Math.round(n / 1000) * 1000).toLocaleString('en-IN');
+      const range = rupees(Number(text) * 0.9) + ' – ' + rupees(Number(text) * 1.1);
       const price = document.createElement('div');
       price.className = 'plate';
-      price.textContent = '₹' + Math.round(Number(text)).toLocaleString('en-IN');
-      result.replaceChildren(price);
+      price.textContent = range;
+      const note = document.createElement('p');
+      note.textContent = 'Likely price range. In our tests, about half of the estimates were within 10% of the listed price.';
+      const share = document.createElement('a');
+      share.className = 'share';
+      share.target = '_blank';
+      share.rel = 'noopener';
+      share.href = 'https://wa.me/?text=' + encodeURIComponent(
+        `My used car estimate: ${model.value} (${year.value}) is about ${range}. Check yours: ${location.origin}`);
+      share.textContent = 'Share on WhatsApp';
+      result.replaceChildren(price, note, share);
     } catch (error) {
       result.textContent = error.message;
     }
